@@ -1,2 +1,0 @@
-The licence for this code has not been chosen yet. Until a licence file is added, all rights are reserved by the authors.
-Suggested: MIT License for the code. Data licences: see Research_Data/SOURCES_AND_LICENCES.md.
