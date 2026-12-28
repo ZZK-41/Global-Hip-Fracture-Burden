@@ -1,5 +1,5 @@
 """Build the GBD 2023 analysis extract from the zip files downloaded from the GBD Results Tool.
-Query (GBD 2023; see Research_Data/README.md): measure Incidence; causes Injuries (687) and Falls (697); nature of injury
+Query (GBD 2023; see Research_Data/EXTERNAL_INPUTS.md): measure Incidence; causes Injuries (687) and Falls (697); nature of injury
 Fracture of hip (rei 260); 204 countries and territories; sexes Male and Female; ages 50-54 to 95+ years (age ids 15-20, 30-32, 235);
 years 2010-2023; metrics Number and Rate. The Results Tool splits large requests, so several zip files may be needed.
 The script stacks the CSV files, checks that duplicate cells agree, keeps one row per cell, checks that the grid is complete

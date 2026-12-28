@@ -218,7 +218,7 @@ out['hi_decline_scenario'] = dict(aapc_pct_per_year=AAPC_HI, n_series=int(len(en
                                   high_income_2019=float(R[(R.region == HI) & (R.year == 2019)].recal_central.iloc[0]))
 out['share_80plus'] = {int(y): float(Wd.loc[y, 'recal_central_80plus'] / Wd.loc[y, 'recal_central']) for y in (2019, 2050)}
 out['count_80plus'] = {int(y): float(Wd.loc[y, 'recal_central_80plus']) for y in (2019, 2050)}
-# ---- per-location table (supplement; location_id 8 omitted)
+# ---- per-location results (location_id 8 omitted)
 T = C[['ratio', 'source', 'region', 'tier', 'gdp', 'ratio_pred', 'r_central', 'r_hi_count', 'r_lo_count', 'covered']].join(M.groupby('country')[['n2019', 'n2023']].sum())
 T['recal_central_2019'] = T.n2019 / T.r_central; T['recal_low_2019'] = T.n2019 / T.r_lo_count; T['recal_high_2019'] = T.n2019 / T.r_hi_count
 T = T.drop(index=LID8)

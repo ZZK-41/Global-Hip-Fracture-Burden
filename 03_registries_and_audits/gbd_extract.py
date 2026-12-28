@@ -1,6 +1,6 @@
 """Stage 3: combine and check the three GBD 2023 downloads.
 Usage: python3 -I gbd_extract.py <zip f840f4ef> <zip 772954e6> <zip dd43974f>   (read-only)
-  f840f4ef: Injuries x Fracture of hip, 2010-2021 (requested as GBD 2021; the file is GBD 2023)
+  f840f4ef: Injuries x Fracture of hip, 2010-2021 (GBD 2023)
   772954e6: Injuries x Fracture of hip and Fracture of femur, other than femoral neck, 2000-2010
   dd43974f: the same two natures of injury, 2010-2023
 All: incidence, Number and Rate, 51 locations (incl. Global, England, Scotland), ages 50-54 ... 95+ and All ages, male and female.

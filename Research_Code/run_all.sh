@@ -9,7 +9,7 @@ PY="python3 -I -B -W ignore"
 P() { $PY -c "import sys; sys.path.insert(0, 'config'); import paths; print(paths.$1)"; }
 WORK="$(P WORK)"; LOG="$WORK/logs"; mkdir -p "$LOG"
 RAW="$(P RAW)"; EXT="$(P EXTERNAL)"; GBDZ="$(P GBD_DOWNLOADS)"
-run() { d=$1; s=$2; shift 2; echo "== $d/$s $*"; $PY "$d/$s.py" "$@" > "$LOG/$s${TAG:-}.log" 2>&1 || { echo "FAILED: $d/$s (log: $LOG/$s${TAG:-}.log)"; tail -20 "$LOG/$s${TAG:-}.log"; exit 1; }; }
+run() { d=$1; s=$2; shift 2; echo "== $d/$s${TAG:-}"; $PY "$d/$s.py" "$@" > "$LOG/$s${TAG:-}.log" 2>&1 || { echo "FAILED: $d/$s (log: $s${TAG:-}.log)"; tail -20 "$LOG/$s${TAG:-}.log"; exit 1; }; }
 
 # ---- stage 0: GBD 2023 analysis extract (204 countries and territories) from the Results Tool downloads
 [ -f "$(P GBD_EXTRACT)" ] || run 00_gbd_extract build_gbd_extract

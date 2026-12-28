@@ -109,6 +109,6 @@ cmp("population-based study ratio, South Africa (Hawley 2022)", lmic_ratio("ZAF_
 cmp("population-based study ratio, The Gambia (Wilson 2026)", lmic_ratio("GMB_Wilson2026", "Gambia", 2022:2023), lr[study_id == "GMB_Wilson2026"]$ratio_65plus)
 out <- rbindlist(res)
 sink(file.path(W, "results/independent_R_check_final.txt"))
-cat("Independent R check of the final results (", format(Sys.Date()), ")\n", sep = ""); print(out, digits = 8)
+cat("Independent R check of the final results\n"); print(out, digits = 8)
 cat("max abs difference:", format(max(out$abs_diff), digits = 3), "\n"); sink()
 cat(readLines(file.path(W, "results/independent_R_check_final.txt")), sep = "\n")

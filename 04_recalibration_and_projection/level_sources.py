@@ -1,5 +1,5 @@
 """Final analysis, step 4: one table of the level evidence (GBD 2023 incidence / independently observed incidence) used by
-Figure 1 and Table 1. Values come from the checked Stage 1-3 result files (Stage 3 R check: max difference 2.8e-13) and, for the
+Figure 1 and Table 1. Values come from the Stage 1-3 result files and, for the
 population-based studies in low-income and middle-income countries, from lmic_compare.py.
 Writes results/level_by_source.csv (one row per figure row) and results/level_summary.json."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout

@@ -38,4 +38,4 @@ if __name__ == '__main__':
         df, upd = tidy(p)
         out = p.replace('.json', '.csv')
         df.to_csv(out, index=False)
-        print(p, 'updated', upd, df.shape, 'geos', df.geo.nunique(), 'years', df.time.min(), df.time.max())
+        print(_P(p).name, df.shape, 'geos', df.geo.nunique(), 'years', df.time.min(), df.time.max())

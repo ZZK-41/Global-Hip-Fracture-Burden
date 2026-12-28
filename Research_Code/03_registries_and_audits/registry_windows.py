@@ -1,5 +1,5 @@
 """Registry trends (Sing et al. 2023 JBMR, Table S4; AAPC of age-standardised incidence, 50+, US Medicare 65+) vs GBD 2023 over the
-identical registry window, now possible for all 30 site-sex pairs because extract covers 2000-2023 for all 15 sites.
+same registry window for all 30 site-sex pairs. The extract covers 2000-2023 for all 15 sites.
 Same GBD method as Stage 1 (registry_trends_sing.py): direct standardisation to the site's pooled GBD population over the window,
 log-linear AAPC. Registry values are taken from the Stage 1 parse of Table S4."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout

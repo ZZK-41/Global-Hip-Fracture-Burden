@@ -1,4 +1,4 @@
-"""Shared constants and helpers for the final analysis (imported with an explicit sys.path entry; scripts run with python3 -I).
+"""Shared constants and functions for recalibration and projection.
 Study rule: location_id 8 enters world and super-region totals only; no file written by these scripts contains a row for it."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
 import json
@@ -11,7 +11,7 @@ WPP = paths.WPP
 P1 = paths.STAGE1_IN; P2 = paths.STAGE2_IN; P3 = paths.STAGE3_IN
 AGGREGATE_ONLY = 8
 WORLD = 'World (204 countries and territories)'
-# GBD super-regions, Lancet spelling (GBD names: 'Southeast Asia, East Asia, and Oceania', 'High-income', ...)
+# Super-region labels in the article and their corresponding GBD names.
 SUPER = {64: 'High-income', 31: 'Central Europe, eastern Europe, and central Asia', 103: 'Latin America and the Caribbean',
          137: 'North Africa and the Middle East', 158: 'South Asia', 4: 'Southeast Asia, east Asia, and Oceania', 166: 'Sub-Saharan Africa'}
 GBD_NAME = {64: 'High-income', 31: 'Central Europe, Eastern Europe, and Central Asia', 103: 'Latin America and Caribbean',
@@ -32,8 +32,8 @@ def load_h1():
     sr = superregion_of(); h['super_region'] = h.location_id.map(sr)
     assert h.location_id.nunique() == 204 and h.super_region.notna().all()
     return h
-# GBD 2023 non-fatal injury inputs for the countries of the population-based studies (GBD Sources Tool pages saved in raw_sources/;
-# Stage 2 page for India, Stage 3 page for The Gambia), read by title. Value: (short code for table 1, detail for the appendix).
+# GBD 2023 non-fatal injury inputs classified by title in the GBD Sources Tool.
+# Each entry gives the Table 1 classification and the supporting information.
 # 'Related data' = national hospital or health-management data that cover the study area in overlapping years are listed as an input.
 LMIC_INPUTS = {'India': ('No', '18 inputs; hospital inpatient data from 2014–17 only'), 'Gambia': ('No', 'None'),
                'Zimbabwe': ('No', '1 input (household survey)'), 'South Africa': ('No', '4 inputs (surveys)'),

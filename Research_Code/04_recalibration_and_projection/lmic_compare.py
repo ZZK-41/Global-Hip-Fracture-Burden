@@ -1,5 +1,5 @@
 """Final analysis, step 2: GBD 2023 hip fracture incidence vs population-based incidence studies in low-income and middle-income countries
-(systematic search, lmic_review/). Usage: python3 -I lmic_compare.py <review_dir>
+(systematic search, Research_Data/systematic_review/). Usage: python3 -I lmic_compare.py <review_dir>
 Inputs: included_studies.csv and extracted_rates.csv (rates exactly as printed in each source; see search_log.md).
 Selection, per study (rules applied in this order, all documented in the output):
   1. Rows without a numeric rate, and bands starting below 50 years, are not used.
@@ -26,7 +26,7 @@ from scipy.stats import chi2
 sys.path.insert(0, str(Path(__file__).resolve().parent)); import common as cm
 HERE = cm.HERE; RV = Path(sys.argv[1])
 EXCLUDE = {'CHN_Zhang2020': 'analysed as the national urban insurance-claims source (table 1)'}
-# eligibility decisions after the review (the review files are kept as delivered): reports that fail the stated criteria
+# Reports excluded at the final eligibility check
 ADJUDICATED = {'BRA_Coelho2025': 'preprint, not published in a peer-reviewed journal',
                'CHN_Hou2022': 'no age-specific rates at ages ≥65 years (only >60 years, abstract)',
                'MEX_Clark2024': 'no age-specific rates at ages ≥65 years (only ≥60 years, abstract)'}
