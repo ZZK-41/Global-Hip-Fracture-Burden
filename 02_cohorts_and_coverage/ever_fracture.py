@@ -2,7 +2,7 @@
 fracture history, restricted to ages 70-99, vs cumulative risk implied by GBD 2023 rates for the interview year
 (clipped to 2010-2023). Risk = 1 - exp(-sum of annual rates from age 50 to the age before interview).
 The survival comparison estimates the relative survival needed to reconcile reported prevalence with GBD cumulative risk."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 import sys
 from pathlib import Path
 import numpy as np, pandas as pd, pyreadstat

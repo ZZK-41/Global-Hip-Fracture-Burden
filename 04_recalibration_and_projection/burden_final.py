@@ -24,7 +24,7 @@ Falling-incidence scenario: recalibrated rates in the GBD high-income super-regi
 percentage change of the 20 European and North American registry series (Stage 3 identical-window trends); elsewhere constant rates.
 Age composition: recalibrated counts at ages 80 years and older (GBD age groups 80-84 to 95+).
 Per-location outputs omit location_id 8, which enters world and super-region totals only (study rule)."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 import sys, json
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -81,13 +81,6 @@ MED, Q1, Q3 = float(fit.ratio.median()), float(fit.ratio.quantile(.25)), float(f
 cc = pd.read_csv(P2 / 'results/country_concordance.csv').set_index('country'); ch = pd.read_csv(P2 / 'results/china_gbd_vs_claims.csv').ratio
 lowest, highest = cc['min'].to_dict(), cc['max'].to_dict(); lowest['China'], highest['China'] = float(ch.min()), float(ch.max())
 # ---- evidence tiers (central estimate and range)
-#   national: the 46 national ratios; range = lowest and highest ratio over the country's sources
-#   study: no national ratio, one or more primary population-based studies (lmic_compare.py); central = median of the country's studies;
-#          range = the study ratios widened to the IQR of reference B (a subnational study may not represent the country)
-#   none: other locations; central = median of the reference set for the location's super-region group; range = IQR of that set
-#   reference A (high-income super-region): national ratios of countries in that super-region
-#   reference B (other super-regions): one value per country outside the high-income super-region with a national ratio or a primary
-#               study (national ratio where available, otherwise the median of its studies)
 LMC = HERE / 'results/lmic_studies_vs_gbd.csv'
 Ls = pd.read_csv(LMC) if LMC.exists() else pd.DataFrame(columns=['location', 'ratio_65plus', 'primary'])
 Lp = Ls[Ls.primary.astype(bool)] if len(Ls) else Ls
@@ -107,7 +100,7 @@ C['r_lo_count'] = [max(highest.get(c, r), r) if t == 'national' else (max(st_max
 # All four sensitivity analyses retain national ratios. The restriction to tier 'none' outside the
 # high-income super-region applies only to r_one.
 C['r_med46'] = C.ratio.fillna(MED)
-C['r_one'] = np.where((C.tier == 'none') & ~isA, 1.0, C.r_central)   # retain GBD counts when neither ratio is available outside the high-income super-region
+C['r_one'] = np.where((C.tier == 'none') & ~isA, 1.0, C.r_central)
 C['r_gdp'] = C.ratio.fillna(C.ratio_pred)
 if len(Ls):
     sa_med = Ls.groupby('location').ratio_65plus.median(); sa_only = [c for c in sa_med.index if c in C.index and not cov[c]]

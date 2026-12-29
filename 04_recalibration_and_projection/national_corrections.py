@@ -6,7 +6,7 @@ The ratio is computed exactly as in Stage 1: sum over sex and age band of (GBD r
 Writes results/national_series_summary.csv (Stage 1 hip_specific_summary.csv with the Ecuador row replaced),
 results/national_ratios_2019.csv (Stage 2 global_coverage_2019.csv with the Ecuador ratio replaced; 203 rows, location 8 absent),
 and results/national_corrections.json."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 import sys, json
 from pathlib import Path
 import numpy as np, pandas as pd

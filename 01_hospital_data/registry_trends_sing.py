@@ -2,7 +2,7 @@
 trends reported by Sing et al. 2023 JBMR (Table S4: AAPC of age-standardised incidence, by sex, 50+; US Medicare 65+).
 GBD: Injuries x Fracture of hip, direct standardisation with the site's own pooled GBD population as standard,
 log-linear AAPC over the registry window restricted to GBD years on file (2005-2009 file for 8 sites; 2010-2023 for all)."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import re, zipfile, json
 import numpy as np, pandas as pd

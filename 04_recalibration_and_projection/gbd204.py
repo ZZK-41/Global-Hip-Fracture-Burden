@@ -5,7 +5,7 @@ used, so that every total is the sum of the country estimates that are recalibra
 Outputs (results/): gbd204_summary.json (world counts 50+ and 65+, decomposition of the 2010-19 change into population and
 within-location rate change, pooled age-sex rate trends, location-level trend summary by super-region) and derived/gbd2023_location_trend_65plus_2010_2019.csv (location-level trends
 without location_id 8, which enters totals only)."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 import sys, json
 from pathlib import Path
 import numpy as np, pandas as pd

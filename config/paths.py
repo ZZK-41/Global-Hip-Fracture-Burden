@@ -20,7 +20,6 @@ WPP = EXTERNAL / 'WPP2024_PopulationByAge5GroupSex_Medium.csv.gz'
 IHME_SOURCES = EXTERNAL / 'ihme_sources'    # GBD Sources Tool pages, saved by 01_hospital_data/fetch_sources.py
 LITERATURE = EXTERNAL / 'literature'        # published supplementary files read by the code
 COHORTS = {k: EXTERNAL / 'cohorts' / k for k in ('HRS', 'KLoSA', 'ELSA', 'SHARE', 'MHAS', 'CHARLS', 'LASI')}
-# outputs
 STAGE1, STAGE2, STAGE3, STAGE4 = (WORK / f'stage{i}' for i in (1, 2, 3, 4))
 for _d in (STAGE1, STAGE2, STAGE3, STAGE4):
     for _s in ('derived', 'results', 'tables'): (_d / _s).mkdir(parents=True, exist_ok=True)

@@ -1,7 +1,7 @@
 """KLoSA exit (post-death proxy) interviews, waves 2-8: hip fracture in a fall since the previous interview (C304 any fracture -> C305 hip).
 Decedent intervals run from the last core interview to death. As for survivors, persons with a hip fracture reported by their last
 core interview are excluded. Usage: python3 -I klosa_exit_intervals.py <KLoSA Raw_data directory>"""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import re, sys, glob
 import numpy as np, pandas as pd, pyreadstat

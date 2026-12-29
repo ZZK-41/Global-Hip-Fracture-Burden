@@ -1,5 +1,5 @@
 """Analyses B (trend concordance) and C (rolling-origin backtest) on the Eurostat x GBD 2023 panel."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import json
 import numpy as np, pandas as pd
@@ -30,7 +30,7 @@ for r in tot.itertuples():
     if (abs(r.dlog) > 0.10 if pd.notna(r.dlog) else False) or r.flag:
         breaks[r.country].add(int(r.year))
 tot[(tot.dlog.abs() > 0.10) | tot.flag][['country', 'prev', 'year', 'dlog', 'flag']].rename(columns={'prev': 'prev_year'}).to_csv(
-    D / 'series_breaks.csv', index=False)   # breaks applied below (descriptive copy)
+    D / 'series_breaks.csv', index=False)
 volume = tot[tot.year.between(2015, 2019)].groupby('country').d.mean()
 eligible = sorted(volume[volume >= MIN_VOLUME].index)
 complete = {c: set(tot[tot.country == c].year.astype(int)) for c in tot.country.unique()}
@@ -47,7 +47,7 @@ def slope(years, values):
     x = x - x.mean()
     return float((x * (y - y.mean())).sum() / (x ** 2).sum())
 
-# ================= Analysis B: trend concordance 2010-2019 =================
+# Analysis B: trend concordance 2010-2019
 def longest_segment(c, lo=2010, hi=2019):
     best = None
     for a in range(lo, hi + 1):
@@ -113,7 +113,7 @@ X = sm.add_constant(B.gbd_slope); fit = sm.WLS(B.obs_slope, X, weights=B.weight)
 summary_B['regression_obs_on_gbd_cell'] = dict(slope=float(fit.params.iloc[1]), ci=[float(v) for v in fit.conf_int().iloc[1]], intercept=float(fit.params.iloc[0]))
 (OUT / 'B_summary.json').write_text(json.dumps(summary_B, indent=1))
 
-# ================= Analysis C: rolling-origin backtest =================
+# Analysis C: rolling-origin backtest
 MODELS = ['carry_count', 'fixed', 'gbd_full', 'gbd_half', 'gbd_wpp_full', 'local_full', 'local_half']
 
 def forecasts(c, A, T):

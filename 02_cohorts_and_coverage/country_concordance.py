@@ -2,7 +2,7 @@
 Sources: Eurostat S72 2015-19 (Stage 1), national S72.0-2 series (Stage 1), OECD all-age S72 lower bound (Stage 1 Table S2), US NIS all-age
 lower bound, Sing 2023 registry sites (GBD 2023, ages 50+, 2018 except Canada, 2017), cohorts incl. decedents (HRS, KLoSA) or survivor x decedent factor
 (ELSA, SHARE countries with >=40 events from 2010)."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import json
 import numpy as np, pandas as pd

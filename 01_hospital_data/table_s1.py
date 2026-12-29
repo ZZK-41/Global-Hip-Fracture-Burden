@@ -1,5 +1,5 @@
 """Summarise Stage 1 country comparisons, OECD lower bounds by Eurostat panel membership and projected bed requirements."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import numpy as np, pandas as pd
 HERE = paths.STAGE1; ROOT = paths.CODE; R = HERE / 'results'
@@ -21,6 +21,5 @@ t = t.drop(columns=['obs_slope', 'gbd_slope']).rename(columns={
 t.sort_values('gbd_to_observed_ratio').to_csv(T / 'TableS1_country_results.csv', index=False)
 print(t.shape)
 
-# Stage 1 summaries for the outside-Europe lower bound and 2035 bed requirements
 pd.read_csv(R / 'outside_europe_level_lower_bound.csv').to_csv(T / 'TableS2_outside_europe_level_lower_bound.csv', index=False)
 pd.read_csv(R / 'planning_beds_2035_by_country.csv').to_csv(T / 'TableS3_planning_beds_2035.csv', index=False)

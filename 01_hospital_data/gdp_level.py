@@ -1,7 +1,7 @@
 """Post hoc: national income vs the GBD/hospital level ratio (Eurostat panel, 2015-2019 pooled).
 World Bank GDP per capita, PPP (constant 2021 international $), 2019; saved from the World Bank API (country/all query)
 to raw/worldbank/gdp_pc_ppp_2019.json. Spearman correlations only."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import json
 import pandas as pd

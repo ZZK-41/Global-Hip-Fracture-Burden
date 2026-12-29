@@ -1,10 +1,10 @@
 """GBD 2023 hip-fracture incidence (Injuries x Fracture of hip) at ages 65+ in 2019 and the share in countries with an empirical
 GBD/observed ratio, with recalibration scenarios. Ratio sources in priority order: national S72.0-2 series (Stage 1), Eurostat S72
 2015-19 (Stage 1; conservative, S72 > hip), US HRS cohort incl. decedents (NIS all-age lower bound as a scenario), China urban claims (Zhang 2020), KLoSA (survivors + decedents)
-and SHARE-Israel (decedent-corrected) surveys (this phase), OECD all-age S72 (Stage 1 Table S2; lower bound).
+and SHARE-Israel (decedent-corrected) surveys, OECD all-age S72 (Stage 1 Table S2; lower bound).
 These Stage 2 coverage estimates and scenarios use 203 locations, excluding location_id 8.
 The final Stage 4 world totals include all 204 locations."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import numpy as np, pandas as pd
 ROOT = paths.CODE
@@ -46,7 +46,7 @@ for _, r in oecd[oecd.outside_eurostat_panel].iterrows():
 R = pd.DataFrame({'gbd65_2019': by}).join(pd.Series(ratio, name='ratio')).join(pd.Series(src, name='source'))
 R.sort_values('gbd65_2019', ascending=False).to_csv(HERE / 'results/global_coverage_2019.csv')
 cov = R.dropna(subset=['ratio']); unc = R[R.ratio.isna()]
-W65 = float(R.gbd65_2019.sum()); UNC = float(unc.gbd65_2019.sum())   # basis: the 203 countries and territories analysed
+W65 = float(R.gbd65_2019.sum()); UNC = float(unc.gbd65_2019.sum())
 def scen(name, override=None, rest=1.0):
     r = cov.ratio.copy()
     if override:

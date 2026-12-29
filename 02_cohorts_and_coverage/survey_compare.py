@@ -1,10 +1,10 @@
 """Exploratory: self-reported incident hip fracture in harmonised ageing surveys vs GBD 2023 and hospital (Eurostat S72) rates.
 Helpers (GBD/hospital reference rates, interval loader, person-cluster bootstrap O/E) are in survey_lib.py."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from survey_lib import *          # noqa: F401,F403  (g, h, load, oe, HERE, np, pd)
+from survey_lib import *
 specs = [('HRS', 'hrs', None, 'United States', 'hip fracture since last interview'),
          ('ELSA', 'elsa', None, 'England', 'hip fracture since last interview (60+, no proxies)'),
          ('SHARE', 'share', None, '20 European countries + Israel', 'hip fracture since last interview'),
@@ -46,7 +46,7 @@ pd.set_option('display.width', 300); pd.set_option('display.max_columns', 30)
 print(R.round(3).to_string(index=False))
 
 # SHARE by country from 2010. The >=40-event threshold is applied in country_concordance.py.
-S = load('share'); S = S[S.year_mid >= 2010]; out = []   # same period as the headline (intervals from 2010)
+S = load('share'); S = S[S.year_mid >= 2010]; out = []
 for c, X in S.groupby('country'):
     a = oe(X, 'Eg', B=500); b = oe(X, 'Eh', B=500) if X.Eh.notna().mean() > 0.8 else dict(OE=np.nan, lo=np.nan, hi=np.nan)
     out.append(dict(country=c, events=int(X.event.sum()), py=round(X.pt.sum()), OE_gbd=a['OE'], OE_gbd_lo=a['lo'], OE_gbd_hi=a['hi'],
@@ -70,7 +70,6 @@ for lab, name, kind in [('HRS', 'hrs', None), ('ELSA', 'elsa', None), ('SHARE', 
     fa = sm.GLM(X.event, Xm, family=sm.families.Poisson(), offset=np.log(X.pt * X.g_ref)).fit(cov_type='cluster', cov_kwds={'groups': pd.factorize(X.pid)[0]})
     # (b) survey vs GBD's own year-specific rates: slope 0 means survey follows GBD's trend
     fb = sm.GLM(X.event, Xm, family=sm.families.Poisson(), offset=np.log(X.Eg)).fit(cov_type='cluster', cov_kwds={'groups': pd.factorize(X.pid)[0]})
-    # GBD's own trend over the same person-time
     # GBD's own trend over the same person-time, weighted by expected events (Poisson GLM on expected counts), so that the survey trend
     # minus the GBD trend is close to the direct survey-vs-GBD slope (b)
     gb = sm.GLM(X.Eg, Xm, family=sm.families.Poisson(), offset=np.log(X.pt * X.g_ref)).fit().params.t

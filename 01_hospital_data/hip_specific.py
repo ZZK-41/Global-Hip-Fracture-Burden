@@ -1,6 +1,6 @@
 """level ratio and 2010-2019 trend gap of GBD 2023 hip-fracture incidence vs national
 hip fracture series (S72.0-S72.2, with country-specific definitions)."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import json
 import numpy as np, pandas as pd

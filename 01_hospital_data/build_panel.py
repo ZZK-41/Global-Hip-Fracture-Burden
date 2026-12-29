@@ -1,14 +1,14 @@
 """Country x year x sex x 5-year-age panel (65-69 ... 95+):
 Eurostat S72 inpatient discharges (principal diagnosis), UN WPP 2024 mid-year population (estimates to 2023),
 GBD 2023 'Fracture of hip' incidence (Injuries and Falls; Number and Rate -> implied GBD population)."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import hashlib, json
 import numpy as np, pandas as pd
 
 HERE = paths.STAGE1
 ROOT = paths.CODE
-RAW = paths.STAGE1 / 'derived' / 'eurostat'   # JSON copied and parsed here by run_all.sh
+RAW = paths.STAGE1 / 'derived' / 'eurostat'
 OUT = HERE / 'derived'; OUT.mkdir(exist_ok=True)
 H1 = paths.GBD_EXTRACT
 WPP = paths.WPP

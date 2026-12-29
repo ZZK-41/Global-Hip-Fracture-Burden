@@ -3,7 +3,7 @@ Observed: Eurostat S72 (WPP 2024 denominators) for countries with complete 2010-
 Czechia replaced by their national S72.0-2 series, plus Canada (national). GBD: GBD 2023 Injuries x Fracture of hip incidence, same
 countries, GBD population (100,000 x Number / Rate). Per series and band: indirectly standardised ratio to the series' own 2015-19 cell rates,
 divided by its 2015-19 geometric mean. Pooled index = geometric mean across series; 95% interval by resampling series (2,000 draws)."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import numpy as np, pandas as pd
 ROOT = paths.CODE

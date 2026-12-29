@@ -2,7 +2,7 @@
 proxy report of a hip fracture between the last core interview and death), HRS and KLoSA, intervals with mid-point >= 2010, vs GBD 2023.
 Person-cluster bootstrap (survey_lib.oe); a person's survivor and decedent intervals share one cluster. The survivor-to-cohort factor
 (cohort O/E / survivor O/E) is applied to ELSA and SHARE, which have no exit hip item, as an empirical correction."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 import sys, json; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from survey_lib import *

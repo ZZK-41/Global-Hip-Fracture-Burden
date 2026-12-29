@@ -1,6 +1,6 @@
 """GBD 2023 hip-fracture incidence (Injuries) for China vs published urban insurance-claims rates
 (Zhang C et al. 2020 PLoS Med, 10.1371/journal.pmed.1003180; both sexes, 3 age bands, 2012-2016; table in raw/national_sources)."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import numpy as np, pandas as pd
 ROOT = paths.CODE

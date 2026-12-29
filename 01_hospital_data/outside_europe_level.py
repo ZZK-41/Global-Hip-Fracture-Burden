@@ -3,7 +3,7 @@
 (2) AHRQ HCUP NIS published national weighted principal-diagnosis S72.0-S72.2 discharges, all ages (raw/national_sources).
 GBD 2023 Fracture of hip (Injuries) incidence at ages 65+ divided by an all-age (and, for OECD, all-femur) hospital count is a
 LOWER BOUND of the 65+ hip-specific GBD/hospital ratio, because the denominator contains younger patients and non-hip fractures."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import json
 import numpy as np, pandas as pd

@@ -1,6 +1,6 @@
 """Shared constants and functions for recalibration and projection.
 Study rule: location_id 8 enters world and super-region totals only; no file written by these scripts contains a row for it."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 import json
 from pathlib import Path
 import pandas as pd

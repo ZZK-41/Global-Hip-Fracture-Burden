@@ -2,7 +2,7 @@
 fracture or surgery outcomes. Other surveys use intervals between interviews.
 Common output: survey, country, sex, age, year_mid, pt (years), event (0/1), wt. Usage: survey_intervals.py <survey> <base_dir>
 The second argument is required by the command line. Cohort files are located through paths.COHORTS."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 import sys, re
 from pathlib import Path
 import numpy as np, pandas as pd, pyreadstat

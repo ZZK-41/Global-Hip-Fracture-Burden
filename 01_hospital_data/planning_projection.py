@@ -1,7 +1,7 @@
 """Planning illustration (post hoc): project S72 admissions at ages 65+ in 15 countries to 2035 and 2050 using WPP 2024
 medium projections and observed age-sex rates in the last year of each country's eligible trend period within 2010-2019.
 Hold rates constant or extend observed or GBD log-rate trends capped at +/-0.10 per year. Illustrative extrapolation only."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import json
 import numpy as np, pandas as pd

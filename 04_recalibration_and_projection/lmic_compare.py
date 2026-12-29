@@ -18,7 +18,7 @@ GBD estimates are averaged over study years within 2010-2023. For periods wholly
 Studies already analysed as national sources are not computed (EXCLUDE: China, urban insurance claims) or are computed for comparison but kept out
 of the primary summary (NATIONAL: Ecuador, the INEC discharge system that gives the Ecuador national series).
 Writes results/lmic_studies_vs_gbd.csv, results/lmic_studies_cells.csv, results/lmic_selection_log.csv, results/lmic_studies_vs_gbd.json."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 import sys, json, re
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -109,7 +109,7 @@ for s in S.itertuples(index=False):
         cells.append(dict(study_id=sid, location=loc, period=per, sex=r.sex, age_start=int(r.a), age_end=(None if r.e_eff >= 104 else int(r.e_eff)), study_rate=r.rate,
                           gbd_rate=1e5 * n_g / p_g, gbd_events=n_g, gbd_pop=p_g, study_events_on_gbd_pop=r.rate / 1e5 * p_g, study_cases=r.cases * CASE_YEARS.get(sid, 1) if pd.notna(r.cases) else np.nan))
     c = pd.DataFrame([q for q in cells if q['study_id'] == sid])
-    starts = sorted(c.age_start.unique()); lowstart = max([a_ for a_ in starts if a_ <= 65], default=min(starts))   # latest start <=65, or earliest available start
+    starts = sorted(c.age_start.unique()); lowstart = max([a_ for a_ in starts if a_ <= 65], default=min(starts))
     c65 = c[c.age_start >= lowstart]
     cov = set()
     for q in c65.itertuples(): cov |= set(range(int(q.age_start), int(q.age_end if q.age_end is not None and not pd.isna(q.age_end) else 104) + 1))

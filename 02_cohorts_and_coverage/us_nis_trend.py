@@ -1,7 +1,7 @@
 """US check (post hoc): NIS weighted principal-diagnosis S72.0-S72.2 discharges (all ages, 2016-2023, published HCUPnet subtotals, raw/national_sources)
 vs expected counts under constant 2016 age-sex rates (GBD 2023 age pattern, ages 50+, WPP 2024 population); compared with GBD's own
 age-standardised trend over the same years."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import numpy as np, pandas as pd
 ROOT = paths.CODE

@@ -3,7 +3,7 @@
 derived/hrs_intervals.csv so survivors and decedents together cover the follow-up of the cohort. As for survivors, the
 previous-wave hip status (Z110) must be known, so the item was asked as 'since the previous interview'.
 Usage: python3 -I hrs_exit_intervals.py <HRS Raw_data directory>"""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import re, sys
 import numpy as np, pandas as pd

@@ -7,7 +7,7 @@ All: incidence, Number and Rate, 51 locations (incl. Global, England, Scotland),
 Initial grid and location checks include the Global rows. They are removed before checking overlap and building the
 50-location extract. Location 8 is excluded from this Stage 3 comparison. Outputs include
 derived/gbd2023_hip_femur_50loc_2000_2023.csv.gz and results/gbd_extract_checks.json."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 import sys, json, zipfile
 from pathlib import Path
 import numpy as np, pandas as pd

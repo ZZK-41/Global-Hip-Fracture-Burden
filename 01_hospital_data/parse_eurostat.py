@@ -1,5 +1,5 @@
 """Parse Eurostat JSON-stat 2.0 files into tidy CSV."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 import json, sys, itertools
 import pandas as pd
 

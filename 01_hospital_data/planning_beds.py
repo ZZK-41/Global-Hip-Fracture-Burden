@@ -2,7 +2,7 @@
 Bed-days = projected discharges x Eurostat S72 average length of stay for the same country and 5-year age group (hlth_co_inpst,
 both sexes, mean of 2015-2019 with available years; sex-specific ALOS is not published for this table). Beds = bed-days / (365 x 0.85).
 Same projection rules as planning_projection.py (2019 or last trend-year rates, WPP 2024 medium 2035, trends capped +/-0.10)."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import json
 import numpy as np, pandas as pd

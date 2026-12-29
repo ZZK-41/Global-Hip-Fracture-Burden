@@ -1,7 +1,7 @@
 """(1) Compare pooled Eurostat S72 discharges (ages 65+, 2015-2019) with the sum of cell-specific GBD 2023 lower bounds.
 The sums of lower and upper bounds do not define a 95% uncertainty interval for the total.
 (2) GBD 2019 (Sing et al. 2023 JBMR Table S16, ages 50+, 2018; Canada 2017) vs GBD 2023 for the same location-year-age."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import json
 import numpy as np, pandas as pd

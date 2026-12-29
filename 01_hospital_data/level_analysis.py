@@ -3,7 +3,7 @@ A1 ratios by country and by pooled age-sex stratum. A2 cross-country association
 A3 leave-one-country-out predictions for 14 cells: (i) GBD counts multiplied by the age-sex-specific observed-to-GBD count
 ratio from the other countries, (ii) pooled discharge rates from the other countries multiplied by the held-out population,
 and (iii) uncalibrated GBD counts. Scored by cell-level WAPE and log error of the 65+ total."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import json
 import numpy as np, pandas as pd

@@ -52,7 +52,7 @@ run $D4 national_corrections
 run $D4 lmic_compare "$(P REVIEW)"
 run $D4 burden_final
 run $D4 level_sources
-# ---- validation: independent recalculation in R, then comparison with the published results
+# ---- validation: independent recalculation in R, then comparison with the reference results
 echo "== 05_validation/verify_final.R"
 Rscript 05_validation/verify_final.R "$(P STAGE4)" "$(P STAGE2_IN)" "$EXT" "$RAW" "$(P REVIEW)" > "$LOG/verify_final.log" 2>&1 || { echo "FAILED: verify_final.R"; tail -20 "$LOG/verify_final.log"; exit 1; }
 tail -1 "$LOG/verify_final.log"

@@ -1,6 +1,6 @@
 """Revision between GBD 2021 and GBD 2023 for identical country-year-age-sex cells (65+, 2018-2021), five countries with
 both rounds on file; plus Spearman correlation of GBD hospital-input recency with trend gap and forecast harm."""
-import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths
 from pathlib import Path
 import zipfile, json, re
 import numpy as np, pandas as pd
