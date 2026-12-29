@@ -1,5 +1,7 @@
-"""Self-reported incident hip fracture between consecutive interviews, ages 65+ at mid-interval.
-Common output: survey, country, sex, age, year_mid, pt (years), event (0/1), wt. Usage: survey_intervals.py <survey> <base_dir>"""
+"""Build survey intervals at ages 65+ at the midpoint. MHAS and LASI use 2-year recall windows and include ancillary
+fracture or surgery outcomes. Other surveys use intervals between interviews.
+Common output: survey, country, sex, age, year_mid, pt (years), event (0/1), wt. Usage: survey_intervals.py <survey> <base_dir>
+The second argument is required by the command line. Cohort files are located through paths.COHORTS."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
 import sys, re
 from pathlib import Path
@@ -81,7 +83,7 @@ elif which == 'KLoSA':
     for w in W:
         d[f'r{w}hipe_k'] = hk[f'r{w}hipe_k'].map(lambda v: 0 if v == 'f' else (v if v in (0, 1) else np.nan))
         print('KLoSA wave', w, d[f'r{w}hipe_k'].value_counts(dropna=False).to_dict())
-    for i, w in enumerate(W[1:], start=1):   # incident = ever(w)=1 and ever at last interview = 0
+    for i, w in enumerate(W[1:], start=1):   # incident = ever(w)=1 and ever at last interview with a valid fracture history = 0
         last = pd.Series(np.nan, index=d.index)
         for pw in W[:i]:
             ok = (d[f'r{pw}iwstat'] == 1) & d[f'r{pw}hipe_k'].isin([0, 1])

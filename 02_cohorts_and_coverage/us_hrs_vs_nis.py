@@ -1,6 +1,6 @@
 """US check (post hoc): HRS self-reported hip fracture (intervals with mid-point 2015.5-2020.5) and NIS weighted principal-diagnosis
 S72.0-S72.2 discharges (all ages, 2016-2019), each relative to GBD 2023 (ages 65+). NIS includes ages <65, so NIS/GBD is an upper bound
-for the hospital rate at 65+ and HRS/NIS is a lower bound.
+for the NIS-to-GBD count ratio at ages 65+ and HRS/NIS is a lower bound.
 The HRS cohort adds decedent intervals from exit interviews (hrs_exit_intervals.py)."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
 import sys, json

@@ -1,7 +1,7 @@
-"""Plausibility (post hoc): share of community respondents reporting EVER having had a hip fracture at their first interview
-(SHARE r#hipe, ELSA r#hipe) vs the cumulative probability implied by GBD 2023 rates from age 50 (period rates of the interview year,
-clipped to 2010-2023). GBD cumulative risk = 1 - exp(-sum of annual rates from 50 to current age); survivor bias bound: fractured persons
-reported as the relative survival of fractured vs never-fractured people that would be needed to reconcile the two figures."""
+"""Plausibility (post hoc): SHARE and ELSA respondents reporting a prior hip fracture at their first interview with a valid
+fracture history, restricted to ages 70-99, vs cumulative risk implied by GBD 2023 rates for the interview year
+(clipped to 2010-2023). Risk = 1 - exp(-sum of annual rates from age 50 to the age before interview).
+The survival comparison estimates the relative survival needed to reconcile reported prevalence with GBD cumulative risk."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
 import sys
 from pathlib import Path
@@ -53,8 +53,7 @@ X['band'] = pd.cut(X.age, [70, 75, 80, 85, 90, 100], right=False, labels=['70-74
 X['gbd_cum'] = cumrisk(X.country.values, X.year.values, X.sex.values, X.age.values)
 X = X.dropna(subset=['gbd_cum'])
 T = X.groupby(['survey', 'sex', 'band']).agg(n=('ever', 'size'), ever_pct=('ever', lambda s: 100 * s.mean()), gbd_implied_pct=('gbd_cum', lambda s: 100 * s.mean())).reset_index()
-# survivor-bias bound: if fractured persons die at hazard ratio 2 for ~half the time since fracture, observed prevalence among survivors
-# understates cumulative incidence by at most ~1/0.6; report the corrected observed value
+# Ratio of GBD cumulative risk to reported prevalence, without a survival adjustment.
 T['gbd_over_observed'] = T.gbd_implied_pct / T.ever_pct
 # relative survival of fractured vs never-fractured people that would reconcile the two figures if differential survival were the only reason
 p_, c_ = T.ever_pct / 100, T.gbd_implied_pct / 100

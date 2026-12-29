@@ -4,8 +4,8 @@
 (3) England HES finished admission episodes, 65+, S72.0-S72.2, financial year 2023/24 (bounds as published in the handoff).
 (4) EU27+2 (EU27, UK, Switzerland), ages 50+, 2019: GBD 2023 vs SCOPE 2021 (Kanis et al., Arch Osteoporos 2021;16:82, Table 6: 826,708).
 (5) ELSA covers England only: GBD England rates instead of United Kingdom; four-cohort pooled estimate recomputed the Stage 2 way.
-(6) GBD 2023 world figures: sums over the 203 countries and territories of this study (country extract H1, ages 50+, location_id 8
-excluded; the GBD 'Global' aggregate includes location_id 8 and is not used); decomposition of the change in the 65+ count into population
+(6) This Stage 3 comparison sums 203 countries and territories (country extract H1, ages 50+, excluding location_id 8).
+Stage 4 includes all 204 locations in the final global estimates. Stage 3 decomposes the change in the 65+ count into population change
 (each country's age-sex rates of the first year applied to its population of the second year) and within-country rate change; and each
 country's GBD 2010-2019 trend in the age-standardised 65+ rate (own pooled 2010-19 population as standard, log-linear)."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout

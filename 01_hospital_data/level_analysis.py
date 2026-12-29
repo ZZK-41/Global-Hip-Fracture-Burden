@@ -1,7 +1,8 @@
 """Analysis A: level validity of GBD 2023 hip-fracture incidence against Eurostat S72 discharges, 2015-2019.
-A1 ratio by country/age/sex. A2 cross-country association of age-standardised rates. A3 leave-one-country-out level transport:
-predict a country's 14-cell hospital volume (i) GBD rate x age-sex calibration ratio from the other countries, (ii) pooled hospital
-rate of the other countries (no GBD), (iii) GBD uncalibrated. Scored by WAPE and log error of the 65+ total."""
+A1 ratios by country and by pooled age-sex stratum. A2 cross-country association of age-standardised rates.
+A3 leave-one-country-out predictions for 14 cells: (i) GBD counts multiplied by the age-sex-specific observed-to-GBD count
+ratio from the other countries, (ii) pooled discharge rates from the other countries multiplied by the held-out population,
+and (iii) uncalibrated GBD counts. Scored by cell-level WAPE and log error of the 65+ total."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
 from pathlib import Path
 import json

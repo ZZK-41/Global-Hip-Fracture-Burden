@@ -1,6 +1,7 @@
 """Exploratory: self-reported incident hip fracture in harmonised ageing surveys vs (a) GBD 2023 'Fracture of hip' incidence and
 (b) hospital discharge rates (Eurostat S72, SHARE/ELSA countries). Expected events = person-years x reference rate by country,
-calendar year, sex and 5-year age (65-69 ... 95+). O/E with person-cluster bootstrap (1,000 draws)."""
+rounded midpoint year (clipped to 2010-2023 for GBD), sex and 5-year age group (65-69 ... 95+).
+O/E uses a person-cluster bootstrap (1,000 draws by default)."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
 from pathlib import Path
 import numpy as np, pandas as pd

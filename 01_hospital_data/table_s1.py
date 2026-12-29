@@ -1,4 +1,4 @@
-"""Stage 1 summary with one row per Eurostat panel country (level, trend, h=2 backtest, GBD input recency, GDP, 2035 projection)."""
+"""Summarise Stage 1 country comparisons, OECD lower bounds by Eurostat panel membership and projected bed requirements."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
 from pathlib import Path
 import numpy as np, pandas as pd

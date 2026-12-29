@@ -1,4 +1,4 @@
-"""Final analysis, step 1: GBD 2023 hip fracture incidence over the 204 countries and territories of GBD 2023.
+"""Final analysis, step 0: GBD 2023 hip fracture incidence over the 204 countries and territories of GBD 2023.
 Inputs: country extract H1 (incidence, Fracture of hip, injuries cause 687, Number and Rate, ages 50-54 ... 95+, 2010-2023) and
 the GBD location hierarchy. World figures are sums over the 204 countries and territories (the published GBD Global aggregate is not
 used, so that every total is the sum of the country estimates that are recalibrated). Regions are the seven GBD super-regions.
@@ -28,7 +28,7 @@ def dec(y0, y1, amin):
 lo_up = h[h.metric_name == 'Number']
 ui = {int(y): dict(val=float(d.val.sum()), lower_sum=float(d.lower.sum()), upper_sum=float(d.upper.sum())) for y, d in
       lo_up[lo_up.age_id.isin([18, 19, 20, 30, 31, 32, 235])].groupby('year') if y in (2010, 2019, 2023)}
-# ---- pooled 204-location age-sex rate trend, 2010-19 (used for the GBD-trend projection scenario)
+# ---- pooled 204-location age-sex rate trend, 2010-19 (refitted in burden_final.py for the GBD-trend scenario)
 p = x[(x.a0 >= 65) & x.year.between(2010, 2019)]
 tr = {f'{s} {a}': float(100 * (np.exp(np.polyfit(d.year - 2015, np.log(d.Rate), 1)[0]) - 1)) for (s, a), d in p.groupby(['sex_name', 'a0'])}
 # ---- location-level trend in the age-standardised 65+ rate, 2010-19 (own pooled population as standard), summarised by super-region

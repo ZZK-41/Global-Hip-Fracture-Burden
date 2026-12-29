@@ -1,23 +1,23 @@
 """Final analysis, step 2: GBD 2023 hip fracture incidence vs population-based incidence studies in low-income and middle-income countries
 (systematic search, Research_Data/systematic_review/). Usage: python3 -I lmic_compare.py <review_dir>
-Inputs: included_studies.csv and extracted_rates.csv (rates exactly as printed in each source; see search_log.md).
-Selection, per study (rules applied in this order, all documented in the output):
+Inputs: included_studies.csv and extracted_rates.csv (rates per 100,000). Before selection, CORRECT recomputes
+one inconsistent printed rate from cases and population. The selection rules for each study follow.
   1. Rows without a numeric rate, and bands starting below 50 years, are not used.
   2. Summary rows are dropped: a row whose age band contains another row's band in the same period, area, and sex (eg, "total over 65").
   3. Period: the most recent period with age-specific rows from 65 years upwards, excluding periods labelled as pandemic years.
-  4. Sex: female and male rows when both are given; otherwise both sexes combined.
+  4. Use sex-specific rows if each sex has at least two distinct band starts. Otherwise prefer combined-sex rows when available.
   5. Areas reported separately within one study are combined (pooled rate = cases / population when both are given, otherwise the mean rate).
-  6. Partial-year rates printed as cases / population for the observed months are annualised (ANNUAL below). A printed rate that is
-     contradicted by the study's own printed cases, population, and 95% CI is recomputed from cases / population (CORRECT below).
-  7. A study enters the primary summary if its bands cover ages 65-89 years without gaps, it has more than one band at these ages, and its overall risk of bias
-     is not high; other studies are listed and flagged.
+  6. Annualise partial-year rates specified in ANNUAL.
+  7. Primary studies must cover the selected starting age (no later than 65) through 89 without gaps, have more than
+     one distinct band start in the selected rows, have no high overall risk of bias and be outside NATIONAL.
 Comparison: GBD 2023 counts and populations (5-year groups; 95+ treated as 95-104) are allocated to the study's age bands by the share of
-each GBD group's years that fall in the band. Ratio = GBD expected events / study expected events, both on the GBD population, at ages >=65.
-GBD years: the study's years within 2010-2023 (mean); 2010 for studies that ended before 2010.
-95% CI: exact Poisson limits for the number of study cases at ages >=65 (total over the study period), when cases are reported.
+each GBD group's years that fall in the band. Ratio = GBD expected events / study expected events on the GBD population.
+Start with the largest band start at or below 65, or the earliest available start if all exceed 65. Include later bands.
+GBD estimates are averaged over study years within 2010-2023. For periods wholly outside this interval, use the nearer endpoint.
+95% CI: exact Poisson limits based on the study cases in the selected bands when all counts are available and their sum is positive.
 Studies already analysed as national sources are not computed (EXCLUDE: China, urban insurance claims) or are computed for comparison but kept out
 of the primary summary (NATIONAL: Ecuador, the INEC discharge system that gives the Ecuador national series).
-Writes results/lmic_studies_vs_gbd.csv, results/lmic_studies_cells.csv, results/lmic_studies_vs_gbd.json."""
+Writes results/lmic_studies_vs_gbd.csv, results/lmic_studies_cells.csv, results/lmic_selection_log.csv, results/lmic_studies_vs_gbd.json."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
 import sys, json, re
 from pathlib import Path
@@ -79,7 +79,7 @@ for s in S.itertuples(index=False):
     if not per_ok: log.append(dict(study_id=sid, step='no period with bands from 65 years', detail='')); continue
     per = max(per_ok, key=lambda p: (years_of(p)[1] or 0, x[x.data_years == p].shape[0]))
     x = x[x.data_years == per]
-    # 4. sex: sex-specific rows when both sexes have at least two age bands; otherwise both sexes combined
+    # 4. sex: sex-specific rows when both sexes have at least two age bands; otherwise prefer both sexes combined if available
     nb = x[x.sex.isin(['Female', 'Male'])].groupby('sex').a.nunique()
     x = x[x.sex.isin(['Female', 'Male'])] if len(nb) == 2 and nb.min() >= 2 else x[x.sex == 'Both'] if (x.sex == 'Both').any() else x[x.sex.isin(['Female', 'Male'])]
     # 5. areas
@@ -109,7 +109,7 @@ for s in S.itertuples(index=False):
         cells.append(dict(study_id=sid, location=loc, period=per, sex=r.sex, age_start=int(r.a), age_end=(None if r.e_eff >= 104 else int(r.e_eff)), study_rate=r.rate,
                           gbd_rate=1e5 * n_g / p_g, gbd_events=n_g, gbd_pop=p_g, study_events_on_gbd_pop=r.rate / 1e5 * p_g, study_cases=r.cases * CASE_YEARS.get(sid, 1) if pd.notna(r.cases) else np.nan))
     c = pd.DataFrame([q for q in cells if q['study_id'] == sid])
-    starts = sorted(c.age_start.unique()); lowstart = max([a_ for a_ in starts if a_ <= 65], default=min(starts))   # band containing age 65 (eg, 60-69)
+    starts = sorted(c.age_start.unique()); lowstart = max([a_ for a_ in starts if a_ <= 65], default=min(starts))   # latest start <=65, or earliest available start
     c65 = c[c.age_start >= lowstart]
     cov = set()
     for q in c65.itertuples(): cov |= set(range(int(q.age_start), int(q.age_end if q.age_end is not None and not pd.isna(q.age_end) else 104) + 1))

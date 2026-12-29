@@ -1,5 +1,5 @@
 """level ratio and 2010-2019 trend gap of GBD 2023 hip-fracture incidence vs national
-principal-diagnosis S72.0-S72.2 discharge series (country-specific definitions kept)."""
+hip fracture series (S72.0-S72.2, with country-specific definitions)."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
 from pathlib import Path
 import json
@@ -75,7 +75,7 @@ th = th.assign(band=np.where(th.age_start >= 80, '80+', th.age_start.astype(str)
 th = th.groupby(['year', 'sex', 'band'], as_index=False).agg(count=('count', 'sum'), uc=('uc_pop_est', 'sum'))
 th['obs_rate'] = th['count'] / th.uc
 m = th.merge(gbd_bands('Thailand'), on=['year', 'sex', 'band']); rows.append(m.assign(country='Thailand'))
-# Mexico SAEH public sector (coverage-varying; trend reference only)
+# Mexico SAEH public sector (coverage-varying; level and trend comparisons)
 mx = pd.read_csv(W3 / 'hip_external/mexico_saeh/clinical.csv'); mx = mx[mx.scope == 'public_sector'].rename(columns={'age': 'band', 'hospital_count': 'count'})
 m = mx.merge(gbd_bands('Mexico'), on=['year', 'sex', 'band']); m['obs_rate'] = m['count'] / m.wpp; rows.append(m.assign(country='Mexico (public sector)'))
 # Ecuador (short series, level only)

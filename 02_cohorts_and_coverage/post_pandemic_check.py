@@ -1,5 +1,6 @@
-"""Quick check (exploratory, not pre-specified): observed hip-fracture hospital rates 2020-2025 vs the
-country's own 2010-2019 log-linear trend (indirectly age-sex standardised to the 2015-2019 mean cell rates)."""
+"""Exploratory comparison (not pre-specified) of observed fracture hospital rates in 2020-2025 with log-linear trends
+fitted to available years in 2010-2019 (Spain from 2016, the Netherlands from 2015, Thailand from 2013). Reference
+rates pool available 2015-2019 counts and populations by age and sex. Finland uses the German reference profile."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -117,7 +118,7 @@ print(S[['country', 'pre', 'pre_slope_pct', 'resid_sd'] + [c for c in S.columns 
 print()
 print(S[['country'] + [c for c in S.columns if c.startswith('vs2019_')]].to_string(index=False))
 
-# random-effects pooling by year (main national set; Mexico public sector and Thailand excluded)
+# random-effects pooling by year (main national set; Mexico public sector, Thailand and Sweden excluded)
 MAIN = ['Germany', 'Czechia', 'Spain', 'Chile', 'Netherlands', 'Canada', 'Finland (any S72, 65+)']
 def dl(y, v):
     wts = 1 / v; mu = (wts * y).sum() / wts.sum(); Q = (wts * (y - mu) ** 2).sum(); k = len(y)

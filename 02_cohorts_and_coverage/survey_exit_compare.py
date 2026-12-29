@@ -68,7 +68,7 @@ json.dump(summ, open(HERE / 'results/survey_survivorship_measured.json', 'w'), i
 pd.set_option('display.width', 200)
 print(R.round(3).to_string(index=False)); print(json.dumps(summ, indent=1))
 
-# ---- trend 2010-2020: survivors only vs survivors + decedents, same Poisson GLM as survey_compare.py (offset person-years x 2015-19 GBD
+# ---- trend for available intervals with midpoints in 2010-2023: survivors only vs survivors + decedents, same Poisson GLM as survey_compare.py (offset person-years x 2015-19 GBD
 # cell rate; slope vs GBD year-specific rates gives the survey-minus-GBD difference); cluster-robust by person
 import statsmodels.api as sm
 ref = g[g.year.between(2015, 2019)].groupby(['country', 'sex', 'a5']).g_rate.mean().rename('g_ref').reset_index()

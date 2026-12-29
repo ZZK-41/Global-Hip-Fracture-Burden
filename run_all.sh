@@ -2,7 +2,7 @@
 # Reproduces the statistical results of the study.
 #   sh run_all.sh               stage 0 (GBD extract, if missing) and stage 4 (recalibration and projection) from Research_Data/intermediate
 #   sh run_all.sh --all-stages  stages 0-4 from the raw data; stage 2 needs the restricted cohort microdata (see README.md)
-# Outputs go to output/ (or $HIP_WORK); logs to output/logs/. The last step compares the results with Research_Data/results.
+# Logs go to logs/ under output/ (or $HIP_WORK). Compare stage 4 results and any completed earlier stages with the data package.
 set -eu
 if [ "$#" -gt 1 ] || { [ "$#" -eq 1 ] && [ "${1:-}" != "--all-stages" ]; }; then
   echo "Usage: sh run_all.sh [--all-stages]" >&2

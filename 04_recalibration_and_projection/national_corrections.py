@@ -1,4 +1,4 @@
-"""Final analysis, step 0: corrected copies of two inherited result files (the Stage 1 and Stage 2 originals are left unchanged).
+"""Final analysis, step 1: corrected copies of two inherited result files (the Stage 1 and Stage 2 originals are left unchanged).
 Ecuador, national hip fracture discharges (INEC, S72.0-S72.2, ages 65+): the Stage 1 national-series script summed the rows of all three
 INEC sectors ('all', 'public', 'private'), and 'all' equals public + private in every cell, so discharges were counted twice
 (Stage 1 ratio 2.33). Here only sector 'all' is used, for 2022-23 (2020-21 are pandemic years; GBD estimates end in 2023).

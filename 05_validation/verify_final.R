@@ -1,10 +1,10 @@
-# Independent R check of the final headline numbers (204 countries and territories). Rebuilds them from the raw inputs with its own
-# code and compares with the Python result files. Usage: Rscript verify_final.R <stage4 dir> <stage2 results dir> <external dir> <raw dir> <review dir>  (see run_all.sh)
+# Independently check 17 key quantities against the Python results using the source inputs and derived ratios listed below.
+# Usage: Rscript verify_final.R <stage4 dir> <stage2 dir> <external dir> <raw dir> <review dir>  (see run_all.sh)
 # Inputs read here: the GBD 2023 extract (H1), the GBD results hierarchy (super-regions), UN WPP 2024, the national ratios
 # (results/national_ratios_2019.csv), Stage 2 country concordance and China claims, the population-based study ratios
 # (results/lmic_studies_vs_gbd.csv; two of them are recomputed here from the extracted rates), and the Ecuador INEC discharges.
 suppressPackageStartupMessages(library(data.table))
-A <- commandArgs(trailingOnly = TRUE)   # stage 4 output, stage 2 results, external inputs, raw data, systematic-review folder
+A <- commandArgs(trailingOnly = TRUE)   # stage 4 output, stage 2 directory, external inputs, raw data, systematic-review folder
 W <- A[1]; P2 <- A[2]; EXT <- A[3]; RAW <- A[4]; REV <- A[5]
 rj <- function(path, key) { x <- readLines(path, warn = FALSE); i <- grep(paste0('"', key, '"'), x)[1]; as.numeric(sub('.*: *([-0-9.eE]+),?.*', '\\1', x[i])) }
 res <- list(); cmp <- function(name, r, py) res[[name]] <<- data.table(quantity = name, R = r, Python = py, abs_diff = abs(r - py))

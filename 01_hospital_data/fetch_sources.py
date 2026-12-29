@@ -1,5 +1,5 @@
-"""Fetch IHME GBD 2023 Sources Tool listings (non-fatal component 5, cause Injuries 687) for panel countries and
-extract the latest data year of hospital/claims sources. Public metadata only."""
+"""Fetch IHME GBD 2023 Sources Tool listings (non-fatal component 5, cause Injuries 687) for selected countries and
+extract the latest year mentioned in the titles or citations of potential hospital or claims sources. Public metadata only."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
 import json, re, sys, time, subprocess
 from pathlib import Path

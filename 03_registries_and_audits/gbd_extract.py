@@ -1,11 +1,12 @@
 """Stage 3: combine and check the three GBD 2023 downloads.
-Usage: python3 -I gbd_extract.py <zip f840f4ef> <zip 772954e6> <zip dd43974f>   (read-only)
+Usage: python3 -I gbd_extract.py <zip f840f4ef> <zip 772954e6> <zip dd43974f>   (input archives are read-only)
   f840f4ef: Injuries x Fracture of hip, 2010-2021 (GBD 2023)
   772954e6: Injuries x Fracture of hip and Fracture of femur, other than femoral neck, 2000-2010
   dd43974f: the same two natures of injury, 2010-2023
 All: incidence, Number and Rate, 51 locations (incl. Global, England, Scotland), ages 50-54 ... 95+ and All ages, male and female.
-The Global aggregate rows are dropped before any check or analysis: the aggregate includes location_id 8, which is not included in
-this study. Writes derived/gbd2023_hip_femur_50loc_2000_2023.csv.gz (50 locations) and results/gbd_extract_checks.json."""
+Initial grid and location checks include the Global rows. They are removed before checking overlap and building the
+50-location extract. Location 8 is excluded from this Stage 3 comparison. Outputs include
+derived/gbd2023_hip_femur_50loc_2000_2023.csv.gz and results/gbd_extract_checks.json."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
 import sys, json, zipfile
 from pathlib import Path

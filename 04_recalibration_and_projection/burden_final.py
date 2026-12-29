@@ -2,15 +2,21 @@
 2023, and projected to 2050 with UN WPP 2024 (medium variant) at constant 2019 age-sex rates. Regions: GBD super-regions.
 Country ratios: results/national_ratios_2019.csv (Stage 2 global_coverage_2019.csv with the Ecuador ratio corrected by
 national_corrections.py; 46 countries with a national ratio; source priority documented in Stage 2).
-Central: the measured ratio in the 46 countries; elsewhere the median of the 46 ratios.
-Range: high count = lowest independent ratio per measured country (Stage 2 country concordance; China: lowest claims year) and,
-elsewhere, the ratio predicted from GDP per capita (PPP, 2019; log-log least squares on the 46 countries; floored at 1; locations
-without GDP get the prediction at the median GDP of locations without a ratio); low count = highest independent ratio per measured
-country and the upper quartile of the 46 ratios elsewhere.
-Sensitivity analyses: (a) GDP-predicted ratio wherever none was measured; (b) population-based studies in low-income and
-middle-income countries (lmic_compare.py): study countries take the median of their study ratios, and other locations without a
-national ratio outside the GBD high-income super-region take the median of all study ratios.
-Reported values: GBD 2023's own counts for 2019 and 2023, divided by the same ratios. Scenario values: constant 2019 rates from 2019.
+Central estimates divide GBD counts by a national ratio in 46 countries, the median of primary study ratios in 10 other
+countries, and the applicable reference median in the remaining 148 locations. Reference A comprises national ratios
+in the GBD high-income super-region. Reference B uses one ratio per country with evidence outside that super-region,
+giving priority to national ratios over country medians from primary studies.
+Range: the largest ratio gives the low count and the smallest gives the high count. Use the national source range
+(including annual claims ratios for China), the primary study range extended to cover the reference B interquartile
+range, or the applicable reference interquartile range for locations without either type of ratio.
+All four sensitivity analyses retain the 46 national ratios. For locations without a national ratio, r_med46 uses the
+median of the 46 ratios and r_gdp uses predictions from a log-log regression on 2019 GDP per capita (PPP) in those
+46 countries. Predictions have a minimum of 1. Missing GDP is replaced by the median GDP among locations without a
+national ratio. For r_lmic, all 19 studies with calculable ratios contribute to the study medians, and reference B
+is recomputed using national ratios plus study medians only for countries lacking a national ratio.
+For r_one, only locations outside the high-income super-region with neither a national nor a primary study ratio
+have their central ratio set to 1.
+Reported values: GBD 2023's own counts for 2019 and 2023, divided by the same ratios. The constant-rate scenario holds 2019 age-sex rates fixed.
 Projection: each location-sex-age cell's 2019 GBD count x WPP population(y) / WPP population(2019); the 2019 ratio is kept.
 Cells with WPP 2019 population 0 grow with the location's 65+ population.
 GBD-trend scenario: the 2010-2019 log-linear trend in each age-sex GBD rate of the 204 locations combined, applied from 2019.
@@ -98,10 +104,10 @@ C['r_hi_count'] = [min(lowest.get(c, r), r) if t == 'national' else (min(st_min[
                    for c, r, t, a in zip(C.index, C.ratio, C.tier, isA)]
 C['r_lo_count'] = [max(highest.get(c, r), r) if t == 'national' else (max(st_max[c], B_Q3) if t == 'study' else (A_Q3 if a else B_Q3))
                    for c, r, t, a in zip(C.index, C.ratio, C.tier, isA)]
-# sensitivity analyses: (a) median of the 46 national ratios wherever there is no national ratio (studies ignored); (b) GDP-predicted ratio
-# wherever there is no national ratio; (c) all listed studies, including those with high risk of bias or incomplete age coverage
+# All four sensitivity analyses retain national ratios. The restriction to tier 'none' outside the
+# high-income super-region applies only to r_one.
 C['r_med46'] = C.ratio.fillna(MED)
-C['r_one'] = np.where((C.tier == 'none') & ~isA, 1.0, C.r_central)   # bound: GBD taken as correct where there are no data outside the high-income super-region
+C['r_one'] = np.where((C.tier == 'none') & ~isA, 1.0, C.r_central)   # retain GBD counts when neither ratio is available outside the high-income super-region
 C['r_gdp'] = C.ratio.fillna(C.ratio_pred)
 if len(Ls):
     sa_med = Ls.groupby('location').ratio_65plus.median(); sa_only = [c for c in sa_med.index if c in C.index and not cov[c]]
@@ -111,7 +117,7 @@ else:
     C['r_lmic'] = C.r_central
 C['covered'] = cov
 M = M.merge(C[['r_central', 'r_hi_count', 'r_lo_count', 'r_gdp', 'r_lmic', 'r_med46', 'r_one', 'tier', 'covered', 'source']], left_on='country', right_index=True, how='left')
-# ---- GBD 2023 age-sex rate trend 2010-2019, 204 locations combined (GBD population = Number / Rate)
+# ---- GBD 2023 age-sex rate trend 2010-2019, 204 locations combined (GBD population = 100,000 x Number / Rate)
 g = h0[h0.age_id.isin(AGE) & h0.year.between(2010, 2019)]
 g = g.pivot_table(index=['location_id', 'sex_name', 'age_id', 'year'], columns='metric_name', values='val').reset_index(); assert (g.Rate > 0).all()
 g['pop'] = 1e5 * g.Number / g.Rate; g = g.groupby(['sex_name', 'age_id', 'year'])[['Number', 'pop']].sum().reset_index()

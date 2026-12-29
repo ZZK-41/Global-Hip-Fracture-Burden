@@ -1,5 +1,5 @@
 """Compare the reproduced results (output/stage4/results and, if rerun, stages 1-3) with the reference result files in Research_Data.
-Numeric columns must agree to a relative tolerance of 1e-9; text columns must be identical.
+Numeric values use relative tolerance 1e-9 and absolute tolerance 1e-12. Text values must be identical.
 Usage: python3 -I compare_results.py"""
 import sys, json
 from pathlib import Path

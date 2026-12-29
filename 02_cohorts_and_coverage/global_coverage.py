@@ -2,8 +2,8 @@
 GBD/observed ratio, with recalibration scenarios. Ratio sources in priority order: national S72.0-2 series (Stage 1), Eurostat S72
 2015-19 (Stage 1; conservative, S72 > hip), US HRS cohort incl. decedents (NIS all-age lower bound as a scenario), China urban claims (Zhang 2020), KLoSA (survivors + decedents)
 and SHARE-Israel (decedent-corrected) surveys (this phase), OECD all-age S72 (Stage 1 Table S2; lower bound).
-GBD world totals, coverage shares and recalibration scenarios are all sums over the 203 countries and territories analysed
-(location_id 8 is not included in this study; the GBD 'Global' aggregate includes it and is not used)."""
+These Stage 2 coverage estimates and scenarios use 203 locations, excluding location_id 8.
+The final Stage 4 world totals include all 204 locations."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -13,7 +13,7 @@ OUT1 = (paths.STAGE1 / 'tables')
 HERE = paths.STAGE2
 H1 = paths.GBD_EXTRACT
 AGE65 = [18, 19, 20, 30, 31, 32, 235]
-g = pd.read_csv(H1); g = g[(g.cause_id == 687) & (g.metric_name == 'Number') & g.sex_name.isin(['Female', 'Male']) & (g.location_id != 8)]   # location 8 excluded from this study
+g = pd.read_csv(H1); g = g[(g.cause_id == 687) & (g.metric_name == 'Number') & g.sex_name.isin(['Female', 'Male']) & (g.location_id != 8)]   # location 8 excluded from this Stage 2 calculation
 assert g.location_id.nunique() == 203
 tot = g.groupby('year').val.sum(); tot65 = g[g.age_id.isin(AGE65)].groupby('year').val.sum()   # world totals = sum of the 203 countries and territories
 by = g[g.age_id.isin(AGE65) & (g.year == 2019)].groupby('location_name').val.sum()

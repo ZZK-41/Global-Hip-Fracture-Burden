@@ -45,7 +45,7 @@ R.to_csv(HERE / 'results/survey_vs_gbd_hospital.csv', index=False)
 pd.set_option('display.width', 300); pd.set_option('display.max_columns', 30)
 print(R.round(3).to_string(index=False))
 
-# SHARE by country (>= 40 events) + ELSA
+# SHARE by country from 2010. The >=40-event threshold is applied in country_concordance.py.
 S = load('share'); S = S[S.year_mid >= 2010]; out = []   # same period as the headline (intervals from 2010)
 for c, X in S.groupby('country'):
     a = oe(X, 'Eg', B=500); b = oe(X, 'Eh', B=500) if X.Eh.notna().mean() > 0.8 else dict(OE=np.nan, lo=np.nan, hi=np.nan)

@@ -1,6 +1,6 @@
-"""Planning illustration (post hoc): 65+ femur-fracture (S72) admissions in 2035 and 2050 for the 15 trend countries, starting from
-2019 observed age-sex rates x WPP 2024 medium projections, under (a) constant rates, (b) each cell's observed 2010-2019 trend,
-(c) each cell's GBD 2023 2010-2019 trend. Trends capped at +/-0.10 per year as elsewhere. Illustrative extrapolation only."""
+"""Planning illustration (post hoc): project S72 admissions at ages 65+ in 15 countries to 2035 and 2050 using WPP 2024
+medium projections and observed age-sex rates in the last year of each country's eligible trend period within 2010-2019.
+Hold rates constant or extend observed or GBD log-rate trends capped at +/-0.10 per year. Illustrative extrapolation only."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
 from pathlib import Path
 import json
@@ -32,7 +32,7 @@ for T in [2035, 2050]:
                      observed_vs_constant_pct=float(100 * (t.observed_trend / t.constant - 1)),
                      gbd_vs_observed_trend_pct=float(100 * (t.gbd_trend / t.observed_trend - 1))))
 R = pd.DataFrame(rows); R.to_csv(HERE / 'results/planning_projection_2035_2050.csv', index=False)
-# per-country 2035 (Figure 3)
+# per-country 2035
 m = base.merge(w[w.Time == 2035].rename(columns={'Location': 'country'}), on=['country', 'sex', 'age_start'])
 yrs = 2035 - m['last']
 m['c'] = m.discharges_S72 / m.wpp_pop * m['pop']
