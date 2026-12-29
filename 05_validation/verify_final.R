@@ -112,3 +112,7 @@ sink(file.path(W, "results/independent_R_check_final.txt"))
 cat("Independent R check of the final results\n"); print(out, digits = 8)
 cat("max abs difference:", format(max(out$abs_diff), digits = 3), "\n"); sink()
 cat(readLines(file.path(W, "results/independent_R_check_final.txt")), sep = "\n")
+# Require all 17 comparisons to meet the numeric tolerances used for the reference files.
+stopifnot(nrow(out) == 17L, uniqueN(out$quantity) == 17L,
+          all(is.finite(out$R)), all(is.finite(out$Python)),
+          all(out$abs_diff <= 1e-12 + 1e-9 * abs(out$Python)))

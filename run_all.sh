@@ -4,6 +4,10 @@
 #   sh run_all.sh --all-stages  stages 0-4 from the raw data; stage 2 needs the restricted cohort microdata (see README.md)
 # Outputs go to output/ (or $HIP_WORK); logs to output/logs/. The last step compares the results with Research_Data/results.
 set -eu
+if [ "$#" -gt 1 ] || { [ "$#" -eq 1 ] && [ "${1:-}" != "--all-stages" ]; }; then
+  echo "Usage: sh run_all.sh [--all-stages]" >&2
+  exit 2
+fi
 CODE="$(cd "$(dirname "$0")" && pwd)"; cd "$CODE"
 PY="python3 -I -B -W ignore"
 P() { $PY -c "import sys; sys.path.insert(0, 'config'); import paths; print(paths.$1)"; }

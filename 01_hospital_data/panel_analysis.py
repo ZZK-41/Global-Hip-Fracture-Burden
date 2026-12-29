@@ -1,5 +1,4 @@
-"""Analyses B (trend concordance) and C (rolling-origin backtest) on the Eurostat x GBD 2023 panel.
-Pre-specification: 00_prespecification_eurostat_panel.md (incl. amendment 1)."""
+"""Analyses B (trend concordance) and C (rolling-origin backtest) on the Eurostat x GBD 2023 panel."""
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / 'config')); import paths  # package layout
 from pathlib import Path
 import json
@@ -17,7 +16,7 @@ panel = pd.read_csv(D / 'panel_eurostat_gbd2023.csv')
 panel['obs_rate'] = panel.discharges_S72 / panel.wpp_pop
 panel['gbd_rate'] = panel.gbd_inc / panel.gbd_pop
 
-# ---- series breaks (amendment 1) ----
+# ---- series breaks ----
 tot = panel.groupby(['country', 'year']).agg(d=('discharges_S72', 'sum'), pop=('wpp_pop', 'sum'), cells=('age_start', 'size'),
                                              flag=('eurostat_flag', lambda x: (x == 'b').any())).reset_index()
 zero = panel[panel.discharges_S72 <= 0].groupby(['country', 'year']).size().rename('zeros')

@@ -5,6 +5,7 @@ import json, re, sys, time, subprocess
 from pathlib import Path
 HERE = paths.STAGE1
 RAW = paths.IHME_SOURCES
+RAW.mkdir(parents=True, exist_ok=True)
 LOC = {'Austria':75,'Belgium':76,'Switzerland':94,'Cyprus':77,'Czechia':47,'Germany':81,'Denmark':78,'Spain':92,'Finland':79,
        'France':80,'Croatia':46,'Hungary':48,'Ireland':84,'Italy':86,'Lithuania':60,'Luxembourg':87,'Latvia':59,'Malta':88,
        'Netherlands':89,'Norway':90,'Poland':51,'Portugal':91,'Romania':52,'Serbia':53,'Slovakia':54,'Slovenia':55,'Sweden':93,

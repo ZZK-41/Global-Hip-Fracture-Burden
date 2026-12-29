@@ -15,7 +15,7 @@ brk = pd.read_csv(D / 'series_breaks.csv') if (D / 'series_breaks.csv').exists()
 q = p[p.year.between(2015, 2019) & p.gbd_inc.notna()].copy()
 # keep country-years with all 14 cells
 full = q.groupby(['country', 'year']).age_start.transform('size') == 14
-nozero = q.groupby(['country', 'year']).discharges_S72.transform('min') > 0   # zero-cell rule (as amendment 1)
+nozero = q.groupby(['country', 'year']).discharges_S72.transform('min') > 0   # zero-cell rule
 q = q[full & nozero]
 cells = q.groupby(['country', 'sex', 'age_start'], as_index=False).agg(obs=('discharges_S72', 'sum'), gbd=('gbd_inc', 'sum'),
                                                                        pop=('wpp_pop', 'sum'), gbd_pop=('gbd_pop', 'sum'),

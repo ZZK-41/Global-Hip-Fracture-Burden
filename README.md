@@ -5,16 +5,20 @@ Analysis code for comparing Global Burden of Disease (GBD) 2023 hip fracture inc
 ## Requirements
 
 - Python 3.14 with the packages in requirements.txt (`python3 -m pip install -r requirements.txt`).
-- R 4.6 with data.table (validation step only).
+- R 4.6 with data.table 1.18 (validation step only).
+- A POSIX shell, gzip, and curl (curl is used only for missing IHME source pages in stage 1).
 
 ## Data and file verification
 
-This repository contains analysis code. Running it requires separate data inputs. Place `Research_Data/` beside the code directory or set `HIP_DATA` to its location. External inputs belong in `Research_Data/external/` unless `HIP_EXTERNAL` is set. Output goes to `output/` unless `HIP_WORK` is set.
+This repository contains code only. Obtain the separate `Research_Data/` directory and the external inputs before running it. For the layout used in the data documentation, clone the repository as `Research_Code/` beside `Research_Data/`. Alternatively set `HIP_DATA` to the absolute path of the data directory. External inputs belong in `Research_Data/external/` unless `HIP_EXTERNAL` is set. Output goes to `output/` unless `HIP_WORK` is set. Use a fresh output directory for each run. Existing `COMPLETED` markers cause subsequent stages to use prior outputs instead of packaged intermediate files.
 
-- The default analysis uses aggregate files in `intermediate/`, national data in `raw/`, study data in `systematic_review/`, GBD estimates and location metadata, and UN World Population Prospects 2024. The full analysis also requires the source files and restricted cohort data described in `EXTERNAL_INPUTS.md`.
-- In `Research_Data/`, `checksums_sha256.txt` lists the SHA-256 digests of the packaged files. `external_checksums_sha256.txt` identifies external input versions. For GBD archives, verify the CSV inside each ZIP. Put the three stage 0 archives in `external/gbd_downloads/extract_2010_2023/` as described in `EXTERNAL_INPUTS.md`.
+- The default analysis uses aggregate files in `intermediate/`, national data in `raw/`, study data in `systematic_review/`, GBD estimates and location metadata, and UN World Population Prospects 2024. The full analysis also requires the source files and restricted cohort data described in `Research_Data/EXTERNAL_INPUTS.md`. Stage 0 reuses `gbd2023_hip_fracture_204_locations.csv.gz` if present. Otherwise it builds the extract from the three specified ZIP archives.
+- In `Research_Data/`, `checksums_sha256.txt` lists the SHA-256 digests of the packaged files. `external_checksums_sha256.txt` identifies external input versions. For GBD archives, verify the CSV inside each ZIP. Put the three stage 0 archives in `external/gbd_downloads/extract_2010_2023/` as described in `Research_Data/EXTERNAL_INPUTS.md`.
+- For `--all-stages`, stage 2 uses HRS, KLoSA, ELSA and SHARE for the main cohort comparisons. It also reads MHAS, CHARLS and LASI for ancillary comparisons. See `02_cohorts_and_coverage/survey_intervals.py` for the exact paths, including the 2006–2020 RAND HRS Fat Files, the 2013, 2015 and 2018 CHARLS Health Status and Functioning files, and LASI Wave 1 (Version B), in addition to the longitudinal, harmonized and exit files. Do not share restricted inputs or person-level outputs.
 
 ## Running
+
+From the code directory, verify the separate data package first using `(cd "${HIP_DATA:-../Research_Data}" && shasum -a 256 -c checksums_sha256.txt)`. Use one of these commands.
 
 ```sh
 sh run_all.sh               # stage 0 and stage 4, starting from Research_Data/intermediate
@@ -23,7 +27,7 @@ sh run_all.sh --all-stages  # stages 0-4 from the raw data (stage 2 needs the co
 
 Stage 4 writes estimates to `output/stage4/results/` in CSV and JSON format. The main source comparisons are in `level_by_source.csv` and the recalibrated counts and projections are in `burden_projection.csv`.
 
-`05_validation/verify_final.R` independently recalculates the main estimates. `05_validation/compare_results.py` compares matching CSV and JSON files against the reference results using a relative tolerance of 1e-9 and an absolute tolerance of 1e-12 for numeric values. SHA-256 checks verify the original files. Recalculated values can differ in the last digits when the input order changes.
+`05_validation/verify_final.R` independently checks 17 key quantities against the Python results. `05_validation/compare_results.py` checks all 13 stage 4 CSV and JSON files listed in the data manifest and the listed intermediate CSV and JSON files from any completed earlier stages. Both checks use a relative tolerance of 1e-9 and an absolute tolerance of 1e-12 for numeric values. SHA-256 checks verify the original files. Recalculated values can differ in the last digits when the input order changes.
 
 ## Stages
 
@@ -34,7 +38,7 @@ Stage 4 writes estimates to `output/stage4/results/` in CSV and JSON format. The
 | 2 | Ageing cohorts (HRS, KLoSA, ELSA, SHARE), US and Chinese comparisons, national ratios for 46 countries |
 | 3 | GBD 2000-23 and femur categories, national audits and registries, registry trends over identical years |
 | 4 | Population-based studies in low-income and middle-income countries, recalibration, projections to 2050, level evidence by source |
-| Validation | Independent recalculation in R; comparison with the published results |
+| Validation | Independent recalculation in R; comparison with the reference results |
 
 ## File map
 
@@ -79,11 +83,11 @@ Stage 4 writes estimates to `output/stage4/results/` in CSV and JSON format. The
 | 04_recalibration_and_projection/level_sources.py | Final analysis, step 4: one table of the level evidence (GBD 2023 incidence / independently observed incidence) used by Figure 1 and Table 1 |
 | 04_recalibration_and_projection/lmic_compare.py | Compare GBD estimates with population-based incidence studies using the files in `Research_Data/systematic_review/` |
 | 04_recalibration_and_projection/national_corrections.py | Final analysis, step 0: corrected copies of two inherited result files (the Stage 1 and Stage 2 originals are left unchanged) |
-| 05_validation/compare_results.py | Compare the reproduced results (output/stage4/results and, if rerun, stages 1-3) with the published result files in Research_Data |
+| 05_validation/compare_results.py | Compare the reproduced results (output/stage4/results and, if rerun, stages 1-3) with the reference result files in Research_Data |
 | 05_validation/verify_final.R | Independent R check of the final headline numbers (204 countries and territories) |
 
 ## Notes
 
 - Location rule: location_id 8 enters world and super-region totals only; no output file has a row for it.
 - Stages 2 and 3 read person-level files built from the cohort microdata (stage 2 derived/); these files stay in output/ and must not be shared.
-- Licence: see LICENSE_TO_CONFIRM.txt.
+- All rights to the code are reserved by the authors. Data licences are described in `Research_Data/SOURCES_AND_LICENCES.md`.
